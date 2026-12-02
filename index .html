@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美妝造型服務中心</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffcfa;color:#854858;font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif}main{max-width:960px;margin:auto;padding:24px 16px}h1{text-align:center;font-size:clamp(22px,4vw,32px);letter-spacing:.15em;margin:0 0 8px}.subtitle,footer{text-align:center;color:#90656e;letter-spacing:.15em;font-size:12px}.subtitle{margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:145px;padding:16px 8px;text-decoration:none;color:inherit;border:1px solid #e8c7ce;border-radius:14px;background:linear-gradient(145deg,#fff9f8,#f8e6e9);box-shadow:0 3px 10px #b6798a18;text-align:center;transition:transform .2s,box-shadow .2s,background .2s}.tile:hover,.tile:focus-visible{transform:translateY(-3px);background:#f4dce2;box-shadow:0 7px 18px #b6798a35;outline:2px solid #b57983;outline-offset:2px}.icon{font-size:30px;margin-bottom:10px}.name{font-size:clamp(13px,2.3vw,19px);font-weight:700}.desc{font-size:clamp(11px,1.8vw,14px);color:#795960;margin-top:8px}footer{margin-top:24px;line-height:1.8}#notice{margin-top:18px;border:1px solid #e8c7ce;border-radius:12px;padding:14px;background:#fff;font-size:14px;line-height:1.7}#notice[hidden]{display:none}@media(max-width:480px){main{padding:16px 8px}.grid{gap:7px}.tile{min-height:116px;padding:10px 4px}.icon{font-size:25px}.subtitle{letter-spacing:.08em}}@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>美妝造型服務中心</h1>
+<p class="subtitle">MAKEUP &amp; STYLING STUDIO</p>
+<nav class="grid" id="menu" aria-label="顧客服務選單"></nav>
+<section id="notice" hidden aria-live="polite"></section>
+<footer>BEAUTY · ELEGANCE · CONFIDENCE<br>試妝 NT$500 ｜ 正式預約訂金 30%</footer>
+</main>
+<script>
+// 設定區：將每項 url 的空字串替換成對應的 Notion 公開網址或 LINE 連結。
+// 例如 url: "https://你的網站.notion.site/頁面識別碼"
+const items = [
+ {icon:'📅',name:'預約檔期查詢',desc:'查詢可預約日期',url:'',info:'公開預約日曆尚未連接，請向工作室確認可預約日期。'},
+ {icon:'📋',name:'線上預約',desc:'填寫服務需求',url:'',info:'預約表單尚未連接。正式預約須經造型師確認。'},
+ {icon:'💄',name:'服務項目',desc:'造型服務與報價',url:'',info:'服務內容及報價請向工作室確認。'},
+ {icon:'🌸',name:'妝前注意事項',desc:'造型前的準備',url:'',info:'請以素顏及乾燥頭髮為主，做好基本保濕，並提前告知特殊膚況或過敏情形。'},
+ {icon:'🪞',name:'試妝注意事項',desc:'試妝流程與費用',url:'',info:'單次試妝費為 NT$500。請提前準備喜歡的妝髮及服裝參考照片。試妝費是否折抵正式服務費，依雙方約定。'},
+ {icon:'📑',name:'服務合約書',desc:'預約及付款規範',url:'',info:'合約頁面尚未連接。請確認服務內容、日期、報價及雙方約定後簽署。'},
+ {icon:'💳',name:'付款方式',desc:'訂金與尾款說明',url:'',info:'正式預約須支付服務總金額30%的訂金，剩餘尾款依合約結清。付款資訊請向工作室確認。'},
+ {icon:'📷',name:'造型作品集',desc:'美妝作品欣賞',url:'',info:'作品集尚未連接。'},
+ {icon:'💬',name:'聯絡我們',desc:'LINE 線上諮詢',url:'',info:'LINE 聯絡網址尚未設定。'}
+];
+const menu=document.getElementById('menu'),notice=document.getElementById('notice');
+for(const item of items){
+ const a=document.createElement('a');a.className='tile';a.href=item.url||'#notice';
+ if(item.url){a.target='_blank';a.rel='noopener noreferrer';}
+ for(const [cls,value] of [['icon',item.icon],['name',item.name],['desc',item.desc]]){const span=document.createElement('span');span.className=cls;span.textContent=value;if(cls==='icon')span.setAttribute('aria-hidden','true');a.append(span)}
+ if(!item.url)a.addEventListener('click',e=>{e.preventDefault();notice.hidden=false;notice.textContent=item.name+'｜'+item.info;});
+ menu.append(a);
+}
+</script>
+</body>
+</html>
